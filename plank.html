@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM CRITICAL ERROR!!</title>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: 'Courier New', Courier, monospace;
+            text-align: center;
+            padding-top: 20%;
+            overflow: hidden;
+            height: 100vh;
+            margin: 0;
+        }
+        h1 { font-size: 3rem; margin-bottom: 10px; }
+        p { font-size: 1.5rem; }
+        
+        /* Efek Berkedip Cepat */
+        .blink-red { background-color: red !important; color: black; }
+        .blink-blue { background-color: blue !important; color: white; }
+        .blink-green { background-color: green !important; color: black; }
+    </style>
+</head>
+<body>
+
+    <div id="konten">
+        <h1 style="color: red;">[!] WARNING [!]</h1>
+        <p>SYSTEM OVERLOAD: VIRUS DETECTED</p>
+        <p>Deleting internal storage... <span id="persen">0</span>%</p>
+    </div>
+
+    <script>
+        let persen = 0;
+        let elemenPersen = document.getElementById('persen');
+        let konten = document.getElementById('konten');
+        
+        // Simulasi Angka Persen Berjalan
+        let intervalPersen = setInterval(() => {
+            if (persen < 100) {
+                persen += Math.floor(Math.random() * 10) + 1;
+                if (persen > 100) persen = 100;
+                elemenPersen.innerText = persen;
+            } else {
+                clearInterval(intervalPersen);
+                mulaiKedip();
+            }
+        }, 200);
+
+        // Fungsi Layar Berkedip setelah 100%
+        function mulaiKedip() {
+            let counter = 0;
+            let intervalKedip = setInterval(() => {
+                if (counter % 3 === 0) {
+                    document.body.className = 'blink-red';
+                    konten.innerHTML = '<h1>CRITICAL ERROR</h1><p>PHONE DAMAGED</p>';
+                } else if (counter % 3 === 1) {
+                    document.body.className = 'blink-blue';
+                    konten.innerHTML = '<h1>DOWNLOADING TROJAN</h1><p>PLEASE WAIT</p>';
+                } else {
+                    document.body.className = 'blink-green';
+                    konten.innerHTML = '<h1>FORMATTING ALL DATA</h1><p>BYE BYE :)</p>';
+                }
+                
+                counter++;
+                
+                // Berhenti setelah berkedip 20 kali, lalu munculkan pesan prank
+                if (counter > 20) {
+                    clearInterval(intervalKedip);
+                    document.body.className = '';
+                    document.body.style.backgroundColor = 'black';
+                    document.body.style.color = '#00ff00';
+                    konten.innerHTML = '<h1 style="color: #00ff00;">AWW... KENA PRANK! 😜</h1><p>Tenang, HP kamu aman kok. Ini cuma website palsu!</p>';
+                }
+            }, 150); // Kecepatan kedipan (150ms)
+        }
+    </script>
+</body>
+</html>
+
