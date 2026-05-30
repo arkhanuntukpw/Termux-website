@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catatan rahasia</title>
+<h1>cuma percobaan</h1>
+
+<style>
+body{
+    font-family:Arial,sans-serif;
+    max-width:500px;
+    margin:auto;
+    padding:20px;
+}
+
+textarea{
+    width:100%;
+    height:100px;
+}
+
+button{
+    margin-top:10px;
+    padding:10px;
+}
+
+.note{
+    border:1px solid #ccc;
+    padding:10px;
+    margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<h1>catatan rahasia</h1>
+
+<textarea id="catatan" placeholder="Tulis sesuatu..."></textarea>
+<br>
+<button onclick="simpan()">simpan catatan rahasia</button>
+
+<div id="daftar"></div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("catatan")) || [];
+
+function tampilkan(){
+    let html = "";
+    for(let i=0;i<data.length;i++){
+        html += `
+        <div class="note">
+            ${data[i]}
+            <br><br>
+            <button onclick="hapus(${i})">Hapus catatan rahasia</button>
+        </div>`;
+    }
+    document.getElementById("daftar").innerHTML = html;
+}
+
+function simpan(){
+    let isi = document.getElementById("catatan").value;
+
+    if(isi.trim() === "") return;
+
+    data.push(isi);
+    localStorage.setItem("catatan", JSON.stringify(data));
+
+    document.getElementById("catatan").value = "";
+    tampilkan();
+}
+
+function hapus(index){
+    data.splice(index,1);
+    localStorage.setItem("catatan", JSON.stringify(data));
+    tampilkan();
+}
+
+tampilkan();
+</script>
+
+</body>
+</html>
+
